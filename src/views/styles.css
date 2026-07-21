@@ -1,0 +1,98 @@
+:root {
+  --grey-900: #1f1f1f;
+  --grey-800: #2e2e2e;
+  --grey-700: #3d3d3d;
+  --grey-500: #777;
+  --grey-300: #cfcfcf;
+  --grey-200: #dedede;
+  --grey-100: #f3f3f3;
+  --grey-50: #f5f5f5;
+  --sidebar-w: 240px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+#app-root {
+  display: flex;
+  height: 100vh;
+}
+/* sidebar animates its own width — arguably more intuitive than grid columns */
+.sidebar {
+  flex-shrink: 0;
+  width: 0;
+  overflow: hidden;
+  background: var(--grey-700);
+  color: var(--grey-100);
+  transition: width 0.25s ease;
+}
+#app-root.sidebar-open .sidebar {
+  width: var(--sidebar-w);
+  /* color: #1f1f1f; */
+}
+.nav-sidebar {
+  width: var(--sidebar-w);
+} /* keeps text from reflowing mid-animation */
+
+.content {
+  flex: 1;
+  min-width: 0; /* lets panes shrink/scroll instead of overflowing */
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+  background: var(--grey-800);
+  color: var(--grey-50);
+}
+.app-header h1 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panes {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+.editor-raw-pane,
+.rendered-view-pane {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: 1rem;
+}
+.editor-raw-pane {
+  background: var(--grey-100);
+  border-right: 1px solid var(--grey-300);
+}
+.rendered-view-pane {
+  background: var(--grey-50);
+}
+
+.footer {
+  padding: 0.5rem 1rem;
+  background: var(--grey-200);
+  border-top: 1px solid var(--grey-300);
+  font-size: 0.85rem;
+  color: var(--grey-500);
+}

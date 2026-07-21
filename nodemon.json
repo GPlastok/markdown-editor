@@ -1,0 +1,6 @@
+{
+  "watch": ["src", ".env"],
+  "ext": "ts,html,css,json,md,env",
+  "ignore": ["src/**/*.test.ts"],
+  "exec": "bun run src/app.ts"
+}

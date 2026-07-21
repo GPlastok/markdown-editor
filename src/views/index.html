@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gracehopper Markdown Editor</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div></div>
+    <div id="app-root">
+      <aside class="sidebar">
+        <nav class="nav-sidebar">
+          <ul class="notes-list">
+            <!-- <li class="list-item"></li> -->
+          </ul>
+        </nav>
+      </aside>
+
+      <div class="content">
+        <header class="app-header">
+          <button id="sidebar-toggle-btn">Sidebar</button>
+          <h1>top header, Gracehopper Markdown Editor: read slop with grace</h1>
+        </header>
+        <main>
+          <div class="panes">
+            <div class="editor-raw-pane">raw md editor pane</div>
+            <div class="rendered-view-pane">rendered md pane</div>
+          </div>
+          <footer class="footer">footer</footer>
+        </main>
+      </div>
+    </div>
+
+    <script defer type="module" src="index.ts"></script>
+  </body>
+</html>

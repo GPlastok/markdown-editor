@@ -1,0 +1,67 @@
+[
+  {
+    "id": "note-1",
+    "owner": {
+      "id": "user-1",
+      "name": "Georgios Kondylis",
+      "userName": "gkondylis"
+    },
+    "collaborators": [
+      {
+        "id": "user-2",
+        "name": "Alex Weber",
+        "userName": "aweber"
+      }
+    ],
+    "createdDateTime": "2026-07-01T09:15:00.000Z",
+    "title": "Getting Started",
+    "body": "# Getting Started\n\nWelcome to the markdown editor! Type `# heading` for a heading, `**bold**` for **bold**, and `- item` for a list.\n\n- Write notes\n- Preview them live\n- Share with collaborators"
+  },
+  {
+    "id": "note-2",
+    "owner": {
+      "id": "user-1",
+      "name": "Georgios Kondylis",
+      "userName": "gkondylis"
+    },
+    "collaborators": [],
+    "createdDateTime": "2026-07-05T14:30:00.000Z",
+    "title": "Shopping List",
+    "body": "# Shopping List\n\n- [ ] Milk\n- [ ] Eggs\n- [ ] Bread\n- [x] Coffee"
+  },
+  {
+    "id": "note-3",
+    "owner": {
+      "id": "user-2",
+      "name": "Alex Weber",
+      "userName": "aweber"
+    },
+    "collaborators": [
+      {
+        "id": "user-1",
+        "name": "Georgios Kondylis",
+        "userName": "gkondylis"
+      },
+      {
+        "id": "user-3",
+        "name": "Mira Sato",
+        "userName": "msato"
+      }
+    ],
+    "createdDateTime": "2026-07-10T18:45:00.000Z",
+    "title": "Sprint Planning Notes",
+    "body": "## Sprint Planning\n\n1. Review backlog\n2. Estimate story points\n3. Assign tasks\n\n> Remember to update the roadmap doc after the meeting."
+  },
+  {
+    "id": "note-4",
+    "owner": {
+      "id": "user-3",
+      "name": "Mira Sato",
+      "userName": "msato"
+    },
+    "collaborators": [],
+    "createdDateTime": "2026-07-18T08:00:00.000Z",
+    "title": "Recipe: Pancakes",
+    "body": "# Pancakes\n\n```\n2 cups flour\n2 eggs\n1.5 cups milk\n2 tbsp sugar\n```\n\nMix, pour, flip. Serve with syrup."
+  }
+]
