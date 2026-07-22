@@ -19,9 +19,9 @@ let loadedNote: Note | undefined;
 const note0Body: string = allNotes[0]?.body ?? "";
 
 const markedHtmlTest = marked.parse(note0Body);
-console.log(markedHtmlTest);
+// console.log(markedHtmlTest);
 
-console.log(markedHtmlTest);
+// console.log(markedHtmlTest);
 
 //-------ELEMENTS-----------------------------
 
@@ -82,7 +82,16 @@ function loadNote(note: Note): void {
   noteBodyPEl.className = "note-body";
   noteAuthorSpanEl.className = "note-author-in-editor";
   noteAuthorSpanEl.textContent = note.owner.name;
-  noteBodyPEl.textContent = note.body;
+
+  // noteBodyPEl.textContent = note.body;
+
+  // TODO:
+
+  // 1 add class name to all md .md
+  // 2 document.getElementsByClassName(.md);  (arraylike collection)
+  // 3 convert to array
+  // 4 [].filter(el => el.parentElement === theParentWeWant);
+  // 5 marked.parse(foundElement.textContent)
 
   renderedViewPane.appendChild(noteTitleSpanEl);
   renderedViewPane.appendChild(noteAuthorSpanEl);
@@ -90,12 +99,23 @@ function loadNote(note: Note): void {
 
   editorRawPane.appendChild(noteTitleSpanEl.cloneNode(true));
   editorRawPane.appendChild(noteAuthorSpanEl.cloneNode(true));
-  editorRawPane.appendChild(noteBodyPEl.cloneNode(true));
-  loadedNote = note;
-  // console.log(`loaded note: `, loadedNote);
-}
+  // editorRawPane.appendChild(noteBodyPEl.cloneNode(true));
 
-// const observer = new MutationObserver()
+  const rawNoteBodyPEl = noteBodyPEl.cloneNode(true) as HTMLParagraphElement;
+  rawNoteBodyPEl.classList.add(".raw-md-body");
+
+  noteBodyPEl.innerHTML =
+    noteBodyPEl.parentElement === renderedViewPane
+      ? (marked.parse(note.body) as string)
+      : "";
+
+  rawNoteBodyPEl.textContent = note.body as string;
+  editorRawPane.appendChild(rawNoteBodyPEl);
+
+  console.log(rawNoteBodyPEl.textContent);
+
+  loadedNote = note;
+}
 
 editorRawPane.addEventListener("input", function (event: InputEvent): void {
   const target = event.target as HTMLElement;
@@ -103,7 +123,5 @@ editorRawPane.addEventListener("input", function (event: InputEvent): void {
   const htmlContent = target.innerHTML;
   console.log(htmlContent);
 
-  renderedViewPane.innerHTML = htmlContent;
+  renderedViewPane.innerHTML = marked.parse(htmlContent) as string;
 });
-
-// if (loadedNote != undefined)
