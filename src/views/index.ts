@@ -1,22 +1,27 @@
 import type { Note } from "../types";
 import notes from "../assets/notes.json" with { type: "json" };
+import { marked, Marked } from "marked";
+
+marked.setOptions({
+  breaks: true,
+  gfm: true,
+});
 
 console.log("hello from index.ts");
 
-// if (import.meta.hot) {
-//   import.meta.hot.accept();
-// }
 import.meta.hot.accept();
 // WTF is this?
-// Bun HMR Runtime:1 [Bun] Hot update was not accepted because it or its importers do not call `import.meta.hot.accept`. To prevent full page reloads, call `import.meta.hot.accept` in one of the following files to handle the update:
-
-// Module "src/views/index.ts" is not accepted by src/views/index.html,
-
-// import.meta.hot.accept();
 
 const allNotes: Note[] = notes;
 
-console.log("hellooooo");
+let loadedNote: Note | undefined;
+
+const note0Body: string = allNotes[0]?.body ?? "";
+
+const markedHtmlTest = marked.parse(note0Body);
+console.log(markedHtmlTest);
+
+console.log(markedHtmlTest);
 
 //-------ELEMENTS-----------------------------
 
@@ -34,82 +39,16 @@ const renderedViewPane = document.querySelector(
   ".rendered-view-pane",
 ) as HTMLDivElement;
 
+const editorRawPane = document.querySelector(
+  ".editor-raw-pane",
+) as HTMLDivElement;
+
 //-------EVENTS-----------------------------
 
 // Toggle Sidebar
 btnMenu.addEventListener("click", () =>
   appRoot.classList.toggle("sidebar-open"),
 );
-
-// -------------------------------------------
-// btnAddTodo.addEventListener(
-//   "click",
-//   function (this: HTMLButtonElement, event: Event) {
-//     // const listElement = document.createElement("li");
-//     const btnDeleteListEl = document.createElement("button");
-//     // const itemDoneCheckbox = document.createElement("input");
-
-//     // const doneCheckLabelEl = document.createElement("label");
-//     // doneCheckLabelEl.htmlFor = "doneCheckbox"; // Links label to checkbox
-
-//     // itemDoneCheckbox.type = "checkbox";
-//     // itemDoneCheckbox.value = "done";
-//     // itemDoneCheckbox.id = "doneCheckbox";
-
-//     const todoTextSpan = document.createElement("span");
-//     todoTextSpan.className = "todo-title";
-//     todoTextSpan.textContent = todoInputEl.value;
-
-//     // Then place it at the beginning of the list element
-//     listElement.appendChild(todoTextSpan);
-
-//     btnDeleteListEl.textContent = "Delete";
-//     btnDeleteListEl.classList.add("deleteTodoEl");
-//     todoList.appendChild(listElement);
-//     listElement.appendChild(itemDoneCheckbox);
-//     doneCheckLabelEl.appendChild(document.createTextNode("Mark Task Complete"));
-//     listElement.appendChild(doneCheckLabelEl);
-//     listElement.appendChild(btnDeleteListEl);
-//     todoInputEl.value = "";
-//   },
-// );
-
-// todoList.addEventListener(
-//   "click",
-//   function (this: HTMLUListElement, event: MouseEvent) {
-//     const target = event.target as Element;
-//     if (target instanceof Element) {
-//       if (target.matches(".deleteTodoEl")) {
-//         console.log(target.parentElement);
-//         target.parentElement?.remove();
-//         // console.log("delete clicked");
-//       }
-//     }
-//   },
-// );
-
-// todoList.addEventListener(
-//   "change",
-//   function (this: HTMLUListElement, event: Event) {
-//     const target = event.target;
-//     if (target instanceof HTMLInputElement) {
-//       if (target.type === "checkbox") {
-//         const listItem = target.closest("li");
-//         if (listItem) {
-//           const todoTitleEl = listItem.querySelector(
-//             ".todo-title",
-//           ) as HTMLElement;
-//           if (target.checked) {
-//             todoTitleEl.style.textDecoration = "line-through";
-//           }
-//         }
-//       }
-//     }
-//   },
-// );
-
-// console.log(notes);
-// ----------------------------------------
 
 allNotes.forEach((note) => {
   const listItem: HTMLLIElement = document.createElement("li");
@@ -133,6 +72,7 @@ allNotes.forEach((note) => {
 function loadNote(note: Note): void {
   console.log(renderedViewPane);
   renderedViewPane.replaceChildren();
+  editorRawPane.replaceChildren();
   const noteTitleSpanEl = document.createElement("span");
   const noteBodyPEl = document.createElement("p");
   const noteAuthorSpanEl = document.createElement("span");
@@ -147,6 +87,23 @@ function loadNote(note: Note): void {
   renderedViewPane.appendChild(noteTitleSpanEl);
   renderedViewPane.appendChild(noteAuthorSpanEl);
   renderedViewPane.appendChild(noteBodyPEl);
+
+  editorRawPane.appendChild(noteTitleSpanEl.cloneNode(true));
+  editorRawPane.appendChild(noteAuthorSpanEl.cloneNode(true));
+  editorRawPane.appendChild(noteBodyPEl.cloneNode(true));
+  loadedNote = note;
+  // console.log(`loaded note: `, loadedNote);
 }
 
 // const observer = new MutationObserver()
+
+editorRawPane.addEventListener("input", function (event: InputEvent): void {
+  const target = event.target as HTMLElement;
+  // const text = target.textContent;
+  const htmlContent = target.innerHTML;
+  console.log(htmlContent);
+
+  renderedViewPane.innerHTML = htmlContent;
+});
+
+// if (loadedNote != undefined)

@@ -20,12 +20,25 @@
       <div class="content">
         <header class="app-header">
           <button id="sidebar-toggle-btn">Sidebar</button>
-          <h1>top header, Gracehopper Markdown Editor: read slop with grace</h1>
+          <h1>top header, Gracehopper Markdown Editor: edit slop with grace</h1>
         </header>
         <main>
           <div class="panes">
-            <div class="editor-raw-pane">raw md editor pane</div>
-            <div class="rendered-view-pane">rendered md pane</div>
+            <div
+              class="editor-raw-pane"
+              contenteditable="true"
+              spellcheck="true"
+            >
+              raw md editor pane
+            </div>
+            <div
+              class="rendered-view-pane"
+              contenteditable="true"
+              spellcheck="true"
+              lang="en-US"
+            >
+              rendered md pane
+            </div>
           </div>
           <footer class="footer">footer</footer>
         </main>
