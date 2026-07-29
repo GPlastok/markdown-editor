@@ -134,7 +134,7 @@ editorRawPane.addEventListener("input", function (event: InputEvent): void {
   const target = event.target as HTMLElement;
   // const htmlContent = target.innerHTML;
   // const text = target.textContent; //line breaks dont work
-  const text = target.innerText;
+  const text = target.innerText; //now linebreaks work!!!
   // console.log(htmlContent);
   // console.log(text);
   // renderedViewPane.innerHTML = marked.parse(htmlContent) as string;
