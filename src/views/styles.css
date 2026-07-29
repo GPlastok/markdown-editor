@@ -24,7 +24,7 @@ body {
   display: flex;
   height: 100vh;
 }
-/* sidebar animates its own width — arguably more intuitive than grid columns */
+
 .sidebar {
   flex-shrink: 0;
   width: 0;
@@ -39,11 +39,11 @@ body {
 }
 .nav-sidebar {
   width: var(--sidebar-w);
-} /* keeps text from reflowing mid-animation */
+}
 
 .content {
   flex: 1;
-  min-width: 0; /* lets panes shrink/scroll instead of overflowing */
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -52,7 +52,7 @@ body {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: 0 1rem;
+  padding: 0.5rem 1rem;
   background: var(--grey-800);
   color: var(--grey-50);
 }

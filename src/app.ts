@@ -4,9 +4,6 @@ import { type Note } from "./types";
 import { type User } from "./types";
 
 console.log("Hello via Bun!");
-console.log("Hello via Bun!");
-console.log("Hello via Bun!");
-console.log("Hello via Bun!");
 
 const server = serve({
   routes: {

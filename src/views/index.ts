@@ -1,3 +1,21 @@
+// kouventa me dima
+// function load note
+
+// from parsed create an array with seperate lines. then process this array. Distinguish between the elements
+
+// dima would try to implement it himself
+
+// find a way to know what is what
+
+// search what happens with /n/
+
+// an kathe grammi einai input?
+// an kano render sto raw kathe grammi ksexorista???
+
+// I an kano neo input elmenment kathe fora pou patao enter
+
+// isos: na mazepso ola ta input, na valo br se kathen kai meta ola mazi ston parser???
+
 import type { Note } from "../types";
 import notes from "../assets/notes.json" with { type: "json" };
 import { marked, Marked } from "marked";
@@ -45,7 +63,6 @@ const editorRawPane = document.querySelector(
 
 //-------EVENTS-----------------------------
 
-// Toggle Sidebar
 btnMenu.addEventListener("click", () =>
   appRoot.classList.toggle("sidebar-open"),
 );
@@ -64,10 +81,6 @@ allNotes.forEach((note) => {
   notesList.appendChild(listItem);
   listItem.addEventListener("click", () => loadNote(note));
 });
-
-// console.log("hello noch");
-
-// function appendNoteListItem(
 
 function loadNote(note: Note): void {
   console.log(renderedViewPane);
@@ -93,16 +106,16 @@ function loadNote(note: Note): void {
   // 4 [].filter(el => el.parentElement === theParentWeWant);
   // 5 marked.parse(foundElement.textContent)
 
-  renderedViewPane.appendChild(noteTitleSpanEl);
-  renderedViewPane.appendChild(noteAuthorSpanEl);
+  // renderedViewPane.appendChild(noteTitleSpanEl);
+  // renderedViewPane.appendChild(noteAuthorSpanEl);
   renderedViewPane.appendChild(noteBodyPEl);
 
-  editorRawPane.appendChild(noteTitleSpanEl.cloneNode(true));
-  editorRawPane.appendChild(noteAuthorSpanEl.cloneNode(true));
+  // editorRawPane.appendChild(noteTitleSpanEl.cloneNode(true));
+  // editorRawPane.appendChild(noteAuthorSpanEl.cloneNode(true));
   // editorRawPane.appendChild(noteBodyPEl.cloneNode(true));
 
   const rawNoteBodyPEl = noteBodyPEl.cloneNode(true) as HTMLParagraphElement;
-  rawNoteBodyPEl.classList.add(".raw-md-body");
+  rawNoteBodyPEl.classList.add("raw-md-body");
 
   noteBodyPEl.innerHTML =
     noteBodyPEl.parentElement === renderedViewPane
@@ -119,9 +132,11 @@ function loadNote(note: Note): void {
 
 editorRawPane.addEventListener("input", function (event: InputEvent): void {
   const target = event.target as HTMLElement;
-  // const text = target.textContent;
-  const htmlContent = target.innerHTML;
-  console.log(htmlContent);
-
-  renderedViewPane.innerHTML = marked.parse(htmlContent) as string;
+  // const htmlContent = target.innerHTML;
+  // const text = target.textContent; //line breaks dont work
+  const text = target.innerText;
+  // console.log(htmlContent);
+  // console.log(text);
+  // renderedViewPane.innerHTML = marked.parse(htmlContent) as string;
+  renderedViewPane.innerHTML = marked.parse(text) as string;
 });
