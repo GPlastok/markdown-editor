@@ -84,9 +84,14 @@ main {
 .editor-raw-pane {
   background: var(--grey-100);
   border-right: 1px solid var(--grey-300);
+  /* white-space: pre-wrap; */
 }
 .rendered-view-pane {
   background: var(--grey-50);
+}
+
+.rendered-view-pane > :first-child {
+  margin-block-start: 0;
 }
 
 .footer {

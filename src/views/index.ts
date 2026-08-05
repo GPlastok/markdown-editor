@@ -27,7 +27,19 @@ marked.setOptions({
   gfm: true,
 });
 
-const turndownService = new TurndownService();
+const turndownService = new TurndownService({
+  headingStyle: "atx",
+  bulletListMarker: "-",
+  emDelimiter: "*",
+  strongDelimiter: "**",
+  codeBlockStyle: "fenced",
+  br: "",
+});
+
+// turndownService.addRule("singleNewlineBlocks", {
+//   filter: ["p", "div"],
+//   replacement: (content) => "\n" + content + "\n",
+// });
 
 console.log("hello from index.ts");
 
