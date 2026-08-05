@@ -94,14 +94,6 @@ function loadNote(note: Note): void {
 
   // noteBodyPEl.textContent = note.body;
 
-  // TODO:
-
-  // 1 add class name to all md .md
-  // 2 document.getElementsByClassName(.md);  (arraylike collection)
-  // 3 convert to array
-  // 4 [].filter(el => el.parentElement === theParentWeWant);
-  // 5 marked.parse(foundElement.textContent)
-
   renderedViewPane.appendChild(noteBodyPEl);
 
   const rawNoteBodyPEl = noteBodyPEl.cloneNode(true) as HTMLParagraphElement;
