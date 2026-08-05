@@ -84,7 +84,7 @@ main {
 .editor-raw-pane {
   background: var(--grey-100);
   border-right: 1px solid var(--grey-300);
-  /* white-space: pre-wrap; */
+  white-space: pre-wrap;
 }
 .rendered-view-pane {
   background: var(--grey-50);

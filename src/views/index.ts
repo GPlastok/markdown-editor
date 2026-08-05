@@ -1,21 +1,3 @@
-// kouventa me dima
-// function load note
-
-// from parsed create an array with seperate lines. then process this array. Distinguish between the elements
-
-// dima would try to implement it himself
-
-// find a way to know what is what
-
-// search what happens with /n/
-
-// an kathe grammi einai input?
-// an kano render sto raw kathe grammi ksexorista???
-
-// I an kano neo input elmenment kathe fora pou patao enter
-
-// isos: na mazepso ola ta input, na valo br se kathen kai meta ola mazi ston parser???
-
 import type { Note } from "../types";
 import notes from "../assets/notes.json" with { type: "json" };
 import { marked, Marked } from "marked";
@@ -54,9 +36,6 @@ let loadedNote: Note | undefined;
 const note0Body: string = allNotes[0]?.body ?? "";
 
 const markedHtmlTest = marked.parse(note0Body);
-// console.log(markedHtmlTest);
-
-// console.log(markedHtmlTest);
 
 //-------ELEMENTS-----------------------------
 
